@@ -1936,6 +1936,10 @@ const JobList: React.FC<JobListProps> = ({ jobs, onMarkPrinted, onPrintStarted, 
             isDownloading={previewJobId ? downloadStates.get(previewJobId)?.status === 'downloading' : false}
             downloadProgress={previewJobId ? downloadStates.get(previewJobId)?.progress || 0 : 0}
             fileUrl={showPdfPreview}
+            fallbackUrl={(() => {
+              const job = jobs.find(j => j.id === previewJobId);
+              return job ? (job.processed_file_url || job.file_url) : undefined;
+            })()}
             jobData={(() => {
               const job = jobs.find(j => j.id === previewJobId);
               return job ? {
